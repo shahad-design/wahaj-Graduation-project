@@ -1,0 +1,1375 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المصمم الذكي للمجوهرات - وهج -</title>
+  <style>
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    :root{
+      --bg-1:#050816;
+      --bg-2:#0a1023;
+      --bg-3:#0f1a36;
+      --card:rgba(15,22,44,.72);
+      --card-2:rgba(18,27,54,.9);
+      --border:rgba(255,255,255,.08);
+      --text:#ffffff;
+      --muted:#b8c5e4;
+      --primary:#6ee7ff;
+      --secondary:#7c5cff;
+      --accent:#b388ff;
+      --gold:#f6d28f;
+      --silver:#edf3ff;
+      --rose:#f0bdd8;
+      --success:#7fffd4;
+      --shadow:0 25px 70px rgba(0,0,0,.35);
+      --glow:0 0 25px rgba(110,231,255,.22);
+      --radius:26px;
+    }
+
+    html{
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:Arial, sans-serif;
+      color:var(--text);
+      min-height:100vh;
+      overflow-x:hidden;
+      background:
+        radial-gradient(circle at top right, rgba(124,92,255,.18), transparent 22%),
+        radial-gradient(circle at top left, rgba(110,231,255,.12), transparent 20%),
+        radial-gradient(circle at bottom center, rgba(246,210,143,.08), transparent 20%),
+        linear-gradient(180deg, var(--bg-1), var(--bg-2) 42%, var(--bg-3));
+    }
+
+    body::before{
+      content:"";
+      position:fixed;
+      inset:0;
+      pointer-events:none;
+      background-image:
+        linear-gradient(rgba(255,255,255,.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.03) 1px, transparent 1px);
+      background-size:38px 38px;
+      opacity:.16;
+      mask-image:linear-gradient(to bottom, rgba(0,0,0,.55), transparent 95%);
+    }
+
+    .page{
+      display:none;
+      min-height:100vh;
+      padding:34px 22px 50px;
+      animation:fadeIn .35s ease;
+    }
+
+    .page.active{
+      display:block;
+    }
+
+    @keyframes fadeIn{
+      from{opacity:0; transform:translateY(10px)}
+      to{opacity:1; transform:translateY(0)}
+    }
+
+    .container{
+      width:min(1180px, 100%);
+      margin:auto;
+      position:relative;
+      z-index:2;
+    }
+
+    .navbar{
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:16px;
+      padding:18px 22px;
+      margin-bottom:28px;
+      border:1px solid var(--border);
+      border-radius:22px;
+      background:rgba(255,255,255,.03);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+    }
+
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:14px;
+      font-weight:700;
+      letter-spacing:.2px;
+    }
+
+    .brand-mark{
+      width:48px;
+      height:48px;
+      border-radius:16px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:linear-gradient(135deg, rgba(124,92,255,.35), rgba(110,231,255,.18));
+      border:1px solid rgba(255,255,255,.08);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06);
+      font-size:20px;
+    }
+
+    .brand span{
+      color:var(--primary);
+    }
+
+    .nav-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    button{
+      font-family:inherit;
+    }
+
+    .nav-btn,
+    .ghost-btn,
+    .small-btn{
+      background:rgba(255,255,255,.05);
+      border:1px solid rgba(255,255,255,.08);
+      color:white;
+      padding:10px 16px;
+      border-radius:999px;
+      cursor:pointer;
+      transition:.25s ease;
+    }
+
+    .nav-btn:hover,
+    .ghost-btn:hover,
+    .small-btn:hover{
+      background:rgba(255,255,255,.1);
+    }
+
+    .main-btn{
+      padding:15px 28px;
+      border:none;
+      border-radius:14px;
+      background:linear-gradient(135deg, var(--secondary), var(--primary));
+      color:#fff;
+      font-weight:700;
+      cursor:pointer;
+      box-shadow:var(--glow);
+      transition:.25s ease;
+    }
+
+    .main-btn:hover{
+      transform:translateY(-2px);
+    }
+
+    .hero{
+      display:grid;
+      grid-template-columns:1.05fr .95fr;
+      gap:30px;
+      align-items:center;
+      min-height:calc(100vh - 150px);
+    }
+
+    .hero-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      margin-bottom:18px;
+      padding:10px 14px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      color:var(--primary);
+      font-size:.9rem;
+    }
+
+    .hero h1{
+      font-size:clamp(2.4rem, 5vw, 5.2rem);
+      line-height:1.03;
+      margin-bottom:18px;
+      text-shadow:0 0 20px rgba(124,92,255,.2);
+    }
+
+    .intro-text{
+      color:var(--muted);
+      line-height:2;
+      font-size:1.06rem;
+      margin-bottom:26px;
+      max-width:760px;
+    }
+
+    .highlight{
+      color:var(--primary);
+      font-weight:800;
+      font-size:1.12em;
+      text-shadow:0 0 12px rgba(110,231,255,.55);
+    }
+
+    .wahaj{
+      color:var(--gold);
+      text-shadow:0 0 14px rgba(246,210,143,.45);
+    }
+
+    .hero-actions{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:8px;
+    }
+
+    .hero-card,
+    .panel,
+    .card,
+    .result-card{
+      background:var(--card);
+      border:1px solid var(--border);
+      border-radius:var(--radius);
+      backdrop-filter:blur(14px);
+      box-shadow:var(--shadow);
+    }
+
+    .hero-card{
+      min-height:520px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      overflow:hidden;
+      padding:22px;
+    }
+
+    .hero-card::before{
+      content:"";
+      position:absolute;
+      width:260px;
+      height:260px;
+      border-radius:50%;
+      top:24px;
+      right:0;
+      background:radial-gradient(circle, rgba(124,92,255,.24), transparent 66%);
+      filter:blur(10px);
+    }
+
+    .hero-card::after{
+      content:"";
+      position:absolute;
+      width:240px;
+      height:240px;
+      border-radius:50%;
+      left:0;
+      bottom:0;
+      background:radial-gradient(circle, rgba(110,231,255,.18), transparent 66%);
+      filter:blur(10px);
+    }
+
+    .hero-visual{
+      width:min(390px, 100%);
+      position:relative;
+      z-index:2;
+      animation:float 4.8s ease-in-out infinite;
+      filter:drop-shadow(0 12px 28px rgba(0,0,0,.28));
+    }
+
+    @keyframes float{
+      0%,100%{transform:translateY(0)}
+      50%{transform:translateY(-12px)}
+    }
+
+    .section-title{
+      font-size:2rem;
+      margin-bottom:12px;
+    }
+
+    .section-desc{
+      color:var(--muted);
+      line-height:1.95;
+      margin-bottom:28px;
+      max-width:870px;
+    }
+
+    .cards-grid{
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      gap:20px;
+    }
+
+    .card{
+      padding:24px;
+      transition:.25s ease;
+    }
+
+    .card:hover{
+      transform:translateY(-6px);
+      box-shadow:0 0 24px rgba(110,231,255,.12);
+    }
+
+    .card-icon{
+      width:78px;
+      height:78px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:20px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      margin-bottom:16px;
+    }
+
+    .card-icon svg{
+      width:54px;
+      height:54px;
+    }
+
+    .card h3{
+      color:var(--primary);
+      margin-bottom:10px;
+      font-size:1.16rem;
+    }
+
+    .card p{
+      color:var(--muted);
+      line-height:1.8;
+      margin-bottom:16px;
+      min-height:72px;
+    }
+
+    .card-btn{
+      width:100%;
+      padding:12px 18px;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      color:white;
+      font-weight:700;
+      background:linear-gradient(135deg, rgba(124,92,255,.95), rgba(110,231,255,.95));
+    }
+
+    .panel{
+      padding:24px;
+    }
+
+    .design-layout,
+    .results-layout,
+    .custom-layout,
+    .save-layout,
+    .about-layout{
+      display:grid;
+      gap:22px;
+    }
+
+    .design-layout{
+      grid-template-columns:1.05fr .95fr;
+    }
+
+    .results-layout,
+    .save-layout,
+    .about-layout{
+      grid-template-columns:1fr 1fr;
+    }
+
+    .custom-layout{
+      grid-template-columns:.95fr 1.05fr;
+    }
+
+    .form-grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:16px;
+    }
+
+    .field{
+      display:flex;
+      flex-direction:column;
+      gap:8px;
+    }
+
+    .field.full{
+      grid-column:1 / -1;
+    }
+
+    .field label{
+      color:#eef4ff;
+      font-size:.95rem;
+    }
+
+    .field input,
+    .field select,
+    .field textarea{
+      width:100%;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.04);
+      color:white;
+      padding:14px 15px;
+      border-radius:14px;
+      outline:none;
+      font-size:.96rem;
+    }
+
+    .field select option{
+      color:#111;
+    }
+
+    .field textarea{
+      min-height:115px;
+      resize:vertical;
+    }
+
+    .actions-row{
+      display:flex;
+      flex-wrap:wrap;
+      gap:12px;
+      margin-top:18px;
+    }
+
+    .result-box,
+    .assistant-result,
+    .message-box{
+      margin-top:18px;
+      padding:18px;
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      display:none;
+    }
+
+    .result-box.show,
+    .assistant-result.show,
+    .message-box.show{
+      display:block;
+    }
+
+    .result-box h4,
+    .assistant-result strong,
+    .message-box h4{
+      display:block;
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    .result-box p,
+    .assistant-result p,
+    .message-box p{
+      line-height:1.9;
+    }
+
+    .reason{
+      color:var(--muted)!important;
+      margin-top:10px;
+    }
+
+    .assistant-step{
+      margin-bottom:14px;
+      padding:16px;
+      border-radius:18px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+    }
+
+    .assistant-step h4{
+      margin-bottom:10px;
+      font-size:1rem;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+    }
+
+    .chip{
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid rgba(255,255,255,.08);
+      background:rgba(255,255,255,.05);
+      color:white;
+      cursor:pointer;
+      transition:.2s ease;
+    }
+
+    .chip.active,
+    .chip:hover{
+      background:linear-gradient(135deg, rgba(124,92,255,.85), rgba(110,231,255,.85));
+    }
+
+    .result-card{
+      padding:18px;
+      margin-bottom:16px;
+    }
+
+    .mini-preview{
+      height:150px;
+      border-radius:18px;
+      margin-bottom:14px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      background:rgba(255,255,255,.04);
+      border:1px dashed rgba(255,255,255,.08);
+    }
+
+    .mini-preview svg{
+      width:88px;
+      height:88px;
+      display:block;
+    }
+
+    .result-card h4{
+      color:var(--primary);
+      margin-bottom:10px;
+    }
+
+    .result-card p{
+      color:var(--muted);
+      line-height:1.85;
+    }
+
+    .preview-box{
+      min-height:390px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      border-radius:24px;
+      background:
+        radial-gradient(circle at center, rgba(124,92,255,.17), transparent 35%),
+        rgba(255,255,255,.03);
+      border:1px dashed rgba(255,255,255,.12);
+      overflow:hidden;
+    }
+
+    .preview-item{
+      width:180px;
+      transition:.25s ease;
+      filter:drop-shadow(0 0 18px rgba(255,255,255,.22));
+    }
+
+    .preview-item svg{
+      width:100%;
+      height:auto;
+      display:block;
+    }
+
+    .slider-group{
+      margin-bottom:18px;
+    }
+
+    .slider-group label{
+      display:flex;
+      justify-content:space-between;
+      margin-bottom:10px;
+      color:#eef4ff;
+    }
+
+    .slider-group input{
+      width:100%;
+    }
+
+    .back-wrap{
+      margin-top:22px;
+    }
+
+    .info-list{
+      padding-right:18px;
+      color:var(--muted);
+      line-height:2;
+    }
+
+    .info-list li{
+      margin-bottom:4px;
+    }
+
+    .footer-note{
+      text-align:center;
+      color:var(--muted);
+      font-size:.92rem;
+      padding:0 18px 34px;
+    }
+
+    @media (max-width:980px){
+      .hero,
+      .design-layout,
+      .results-layout,
+      .custom-layout,
+      .save-layout,
+      .about-layout{
+        grid-template-columns:1fr;
+      }
+
+      .cards-grid{
+        grid-template-columns:1fr 1fr;
+      }
+
+      .hero-card{
+        min-height:420px;
+      }
+    }
+
+    @media (max-width:680px){
+      .page{
+        padding:22px 16px 40px;
+      }
+
+      .navbar{
+        flex-direction:column;
+        align-items:stretch;
+      }
+
+      .nav-actions{
+        justify-content:center;
+      }
+
+      .cards-grid,
+      .form-grid{
+        grid-template-columns:1fr;
+      }
+
+      .hero-actions,
+      .actions-row{
+        flex-direction:column;
+      }
+
+      .main-btn,
+      .ghost-btn,
+      .small-btn,
+      .card-btn,
+      .nav-btn{
+        width:100%;
+      }
+
+      .hero h1{
+        font-size:2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- الصفحة الرئيسية -->
+  <section id="homePage" class="page active">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('aboutPage')">عن الموقع</button>
+        </div>
+      </div>
+
+      <div class="hero">
+        <div>
+          <div class="hero-badge">واجهة تفاعلية • تجربة ذكية • تصميم احترافي</div>
+          <h1>
+            المصمم الذكي<br>
+            للمجوهرات <span class="wahaj">- وهج -</span>
+          </h1>
+
+          <p class="intro-text">
+            في عالم يتجه بسرعة نحو التخصيص والذكاء الرقمي، يأتي Smart Jewelry Designer كموقع إلكتروني تفاعلي يقدّم تجربة مبتكرة في تصميم المجوهرات، من خلال تحويل اختيارات المستخدم وتفضيلاته إلى اقتراحات تصميم مدروسة وواضحة. يتيح الموقع للمستخدم التنقل بين عدة مراحل تبدأ بالتعرف على الفكرة، ثم اختيار نوع القطعة ونمطها وخامتها، وصولًا إلى اقتراح تصميم مناسب مدعوم بسبب منطقي للاختيار. كما يضم
+            <span class="highlight">مساعدًا ذكيًا</span>
+            يثري التجربة ويجعلها أكثر سهولة واحترافية، مما يمنح المشروع طابعًا عصريًا ويجعله نموذجًا مميزًا لتطبيق مفاهيم الذكاء الاصطناعي في واجهات الويب.
+          </p>
+
+          <div class="hero-actions">
+            <button class="main-btn" onclick="showPage('sectionsPage')">ابدأ التصميم</button>
+            <button class="ghost-btn" onclick="showPage('aboutPage')">استعرض الفكرة</button>
+          </div>
+        </div>
+
+        <div class="hero-card">
+          <svg class="hero-visual" viewBox="0 0 340 340" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="goldGradMain" x1="70" y1="70" x2="270" y2="270" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFF4CB"/>
+                <stop offset="0.45" stop-color="#F6D28F"/>
+                <stop offset="1" stop-color="#B8862C"/>
+              </linearGradient>
+              <linearGradient id="diamondGradMain" x1="112" y1="68" x2="228" y2="178" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#FFFFFF"/>
+                <stop offset="1" stop-color="#86E8FF"/>
+              </linearGradient>
+            </defs>
+            <ellipse cx="170" cy="232" rx="84" ry="52" stroke="url(#goldGradMain)" stroke-width="18"/>
+            <path d="M116 150L170 74L224 150L170 205L116 150Z" fill="url(#diamondGradMain)" stroke="#EEFFFF" stroke-width="4"/>
+            <path d="M143 150L170 103L197 150" stroke="#E8FFFF" stroke-width="4"/>
+            <path d="M170 74V205" stroke="#E8FFFF" stroke-width="4"/>
+            <path d="M116 150H224" stroke="#E8FFFF" stroke-width="4"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة الأقسام -->
+  <section id="sectionsPage" class="page">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('aboutPage')">عن الموقع</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">أقسام الموقع</h2>
+      <p class="section-desc">
+        يحتوي الموقع على عدة أقسام مترابطة تتيح للمستخدم التعرف على الفكرة، ثم تصميم القطعة، واستعراض النتائج، وإجراء التخصيص، وصولًا إلى الحفظ أو الإرسال، مع قسم تعريفي يوضح أهداف المشروع وتقنياته.
+      </p>
+
+      <div class="cards-grid">
+        <div class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="58" r="20" stroke="#F6D28F" stroke-width="7"/>
+              <path d="M50 18L64 40L50 58L36 40L50 18Z" fill="#ffffff" stroke="#86E8FF" stroke-width="3"/>
+            </svg>
+          </div>
+          <h3>صفحة التصميم</h3>
+          <p>إدخال نوع القطعة والنمط والخامة وإضافة النقش ثم تحليل الاختيارات واقتراح تصميم مناسب.</p>
+          <button class="card-btn" onclick="showPage('designPage')">دخول القسم</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" fill="none">
+              <rect x="18" y="30" width="64" height="40" rx="16" stroke="#E9D6FF" stroke-width="6"/>
+              <circle cx="50" cy="50" r="10" fill="#F6D28F"/>
+            </svg>
+          </div>
+          <h3>صفحة النتائج</h3>
+          <p>عرض عدة اقتراحات تصميم مختلفة مع وصف مختصر وتوضيح سبب اختيار كل نتيجة.</p>
+          <button class="card-btn" onclick="showPage('resultsPage')">دخول القسم</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M24 68C24 52 36 40 52 40C68 40 80 52 80 68" stroke="#F6D28F" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="52" cy="34" r="10" fill="#FFFFFF" stroke="#86E8FF" stroke-width="3"/>
+            </svg>
+          </div>
+          <h3>صفحة التخصيص</h3>
+          <p>تعديل بعض خصائص المعاينة مثل الحجم والدوران واللون لإظهار فكرة التخصيص الحي.</p>
+          <button class="card-btn" onclick="showPage('customPage')">دخول القسم</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" fill="none">
+              <rect x="20" y="24" width="60" height="52" rx="12" stroke="#86E8FF" stroke-width="6"/>
+              <path d="M34 48L44 58L66 36" stroke="#F6D28F" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+          <h3>صفحة الحفظ</h3>
+          <p>إدخال بيانات المستخدم وحفظ التصميم أو إرسال الطلب بشكل تجريبي داخل الموقع.</p>
+          <button class="card-btn" onclick="showPage('savePage')">دخول القسم</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" fill="none">
+              <circle cx="50" cy="50" r="28" stroke="#86E8FF" stroke-width="6"/>
+              <path d="M50 38V54" stroke="#F6D28F" stroke-width="6" stroke-linecap="round"/>
+              <circle cx="50" cy="66" r="4" fill="#F6D28F"/>
+            </svg>
+          </div>
+          <h3>عن الموقع</h3>
+          <p>عرض وصف المشروع وأهدافه والتقنيات المستخدمة وفكرة الذكاء الاصطناعي والميزة التنافسية.</p>
+          <button class="card-btn" onclick="showPage('aboutPage')">دخول القسم</button>
+        </div>
+
+        <div class="card">
+          <div class="card-icon">
+            <svg viewBox="0 0 100 100" fill="none">
+              <path d="M24 36C24 28 30 22 38 22H62C70 22 76 28 76 36V52C76 60 70 66 62 66H50L38 78V66C30 66 24 60 24 52V36Z" stroke="#E9D6FF" stroke-width="6"/>
+              <circle cx="40" cy="44" r="3" fill="#86E8FF"/>
+              <circle cx="50" cy="44" r="3" fill="#86E8FF"/>
+              <circle cx="60" cy="44" r="3" fill="#86E8FF"/>
+            </svg>
+          </div>
+          <h3>المساعد الذكي</h3>
+          <p>بوت مبسط يعتمد على أسئلة جاهزة وردود ذكية لتقديم اقتراح تصميم مناسب مع سبب الاختيار.</p>
+          <button class="card-btn" onclick="showPage('designPage')">استخدام المساعد</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة التصميم -->
+  <section id="designPage" class="page">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+          <button class="nav-btn" onclick="showPage('aboutPage')">عن الموقع</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">صفحة التصميم الأساسية</h2>
+      <p class="section-desc">
+        في هذه الصفحة يقوم المستخدم بإدخال تفضيلاته الأساسية، ثم يحلل النظام المدخلات ليولد اقتراح تصميم مناسب مع شرح منطقي لسبب الاختيار، بالإضافة إلى وجود المساعد الذكي كخيار مساعد.
+      </p>
+
+      <div class="design-layout">
+        <div class="panel">
+          <div class="form-grid">
+            <div class="field">
+              <label for="pieceType">نوع القطعة</label>
+              <select id="pieceType">
+                <option value="خاتم">خاتم</option>
+                <option value="عقد">عقد</option>
+                <option value="سوار">سوار</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="styleType">النمط</label>
+              <select id="styleType">
+                <option value="بسيط">بسيط</option>
+                <option value="فخم">فخم</option>
+                <option value="عصري">عصري</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="materialType">الخامة</label>
+              <select id="materialType">
+                <option value="ذهب">ذهب</option>
+                <option value="فضة">فضة</option>
+                <option value="ذهب أبيض">ذهب أبيض</option>
+              </select>
+            </div>
+
+            <div class="field">
+              <label for="engraveChoice">إضافة نقش</label>
+              <select id="engraveChoice" onchange="toggleEngraveField()">
+                <option value="لا">لا</option>
+                <option value="نعم">نعم</option>
+              </select>
+            </div>
+
+            <div class="field full" id="engraveField" style="display:none;">
+              <label for="engraveText">نص النقش</label>
+              <input type="text" id="engraveText" placeholder="اكتب النقش المطلوب هنا">
+            </div>
+
+            <div class="field full">
+              <label for="extraDetails">تفاصيل إضافية</label>
+              <textarea id="extraDetails" placeholder="أدخل أي تفاصيل إضافية عن القطعة المطلوبة أو المظهر الذي تفضله..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button class="main-btn" onclick="generateMainRecommendation()">تحليل الاختيارات</button>
+            <button class="small-btn" onclick="resetDesignForm()">إعادة تعيين</button>
+          </div>
+
+          <div class="result-box" id="mainResultBox">
+            <h4>نتيجة التحليل</h4>
+            <p id="mainDesignText"></p>
+            <p class="reason" id="mainReasonText"></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="color:var(--primary); margin-bottom:10px;">المساعد الذكي</h3>
+          <p style="color:var(--muted); line-height:1.85; margin-bottom:18px;">
+            إذا كان المستخدم محتارًا، يمكنه الاعتماد على هذا المساعد المبسط الذي يستخدم أسئلة جاهزة ليقدم اقتراحًا مناسبًا بسرعة مع توضيح سبب الاختيار.
+          </p>
+
+          <div class="assistant-step">
+            <h4>1) ما نوع القطعة المناسبة؟</h4>
+            <div class="chips">
+              <button class="chip active" data-group="type" data-value="خاتم">خاتم</button>
+              <button class="chip" data-group="type" data-value="عقد">عقد</button>
+              <button class="chip" data-group="type" data-value="سوار">سوار</button>
+            </div>
+          </div>
+
+          <div class="assistant-step">
+            <h4>2) ما النمط المفضل؟</h4>
+            <div class="chips">
+              <button class="chip active" data-group="style" data-value="بسيط">بسيط</button>
+              <button class="chip" data-group="style" data-value="فخم">فخم</button>
+              <button class="chip" data-group="style" data-value="عصري">عصري</button>
+            </div>
+          </div>
+
+          <div class="assistant-step">
+            <h4>3) ما الخامة المناسبة؟</h4>
+            <div class="chips">
+              <button class="chip active" data-group="material" data-value="ذهب أبيض">ذهب أبيض</button>
+              <button class="chip" data-group="material" data-value="ذهب">ذهب</button>
+              <button class="chip" data-group="material" data-value="فضة">فضة</button>
+            </div>
+          </div>
+
+          <div class="assistant-step">
+            <h4>4) هل ترغب بإضافة نقش؟</h4>
+            <div class="chips">
+              <button class="chip active" data-group="engrave" data-value="نعم">نعم</button>
+              <button class="chip" data-group="engrave" data-value="لا">لا</button>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button class="main-btn" onclick="runAssistant()">احصل على اقتراح ذكي</button>
+          </div>
+
+          <div class="assistant-result show" id="assistantResult">
+            <strong>الاقتراح الذكي</strong>
+            <p id="assistantDesign">يُقترح تصميم خاتم بسيط من الذهب الأبيض مع نقش مخصص.</p>
+            <p class="reason" id="assistantWhy">تم اختيار هذا التصميم لأنه يتناسب مع النمط الهادئ ويوفر مظهرًا متوازنًا وواضحًا.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="back-wrap">
+        <button class="small-btn" onclick="showPage('sectionsPage')">العودة للأقسام</button>
+      </div>
+    </div>
+  </section>
+  <!-- صفحة النتائج -->
+  <section id="resultsPage" class="page">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">صفحة النتائج</h2>
+      <p class="section-desc">
+        يعرض النظام عدة اقتراحات تصميم مختلفة لإعطاء المستخدم خيارات متعددة مع توضيح سبب اختيار كل تصميم.
+      </p>
+
+      <div class="results-layout">
+
+        <div class="panel">
+
+          <!-- تصميم 1 -->
+          <div class="result-card">
+            <div class="mini-preview">
+              <svg viewBox="0 0 100 100">
+                <circle cx="50" cy="58" r="20" stroke="#F6D28F" stroke-width="6" fill="none"/>
+                <polygon points="50,20 65,50 50,70 35,50" fill="white" stroke="#86E8FF"/>
+              </svg>
+            </div>
+            <h4>تصميم متوازن</h4>
+            <p>تصميم بسيط بأبعاد متناسقة يركز على الوضوح والأناقة.</p>
+            <p class="reason">تم اختياره لأنه مناسب للنمط البسيط ويوفر مظهرًا مريحًا.</p>
+          </div>
+
+          <!-- تصميم 2 -->
+          <div class="result-card">
+            <div class="mini-preview">
+              <svg viewBox="0 0 100 100">
+                <rect x="20" y="30" width="60" height="40" rx="15" stroke="#E9D6FF" stroke-width="6"/>
+                <circle cx="50" cy="50" r="10" fill="#F6D28F"/>
+              </svg>
+            </div>
+            <h4>تصميم فخم</h4>
+            <p>تفاصيل أكثر وضوحًا ولمسات قوية تعطي القطعة حضورًا بصريًا.</p>
+            <p class="reason">تم اختياره لأنه يعكس النمط الفخم ويبرز التفاصيل.</p>
+          </div>
+
+          <!-- تصميم 3 -->
+          <div class="result-card">
+            <div class="mini-preview">
+              <svg viewBox="0 0 100 100">
+                <path d="M24 68C24 52 36 40 52 40C68 40 80 52 80 68" stroke="#F6D28F" stroke-width="6"/>
+                <circle cx="52" cy="34" r="10" fill="#fff" stroke="#86E8FF"/>
+              </svg>
+            </div>
+            <h4>تصميم عصري</h4>
+            <p>خطوط حديثة تعطي إحساسًا بالمرونة والتجدد.</p>
+            <p class="reason">تم اختياره لأنه يناسب النمط العصري.</p>
+          </div>
+
+        </div>
+
+        <div class="panel">
+          <h3 style="color:var(--primary); margin-bottom:12px;">محتوى الصفحة</h3>
+          <ul class="info-list">
+            <li>عرض أكثر من خيار تصميم.</li>
+            <li>توضيح الفروقات بين الخيارات.</li>
+            <li>إظهار سبب اختيار كل تصميم.</li>
+            <li>تعزيز تجربة المستخدم.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div class="back-wrap">
+        <button class="small-btn" onclick="showPage('sectionsPage')">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- صفحة التخصيص -->
+  <section id="customPage" class="page">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">صفحة التخصيص</h2>
+      <p class="section-desc">
+        يمكن تعديل بعض خصائص التصميم بشكل مباشر لإظهار فكرة المعاينة الحية.
+      </p>
+
+      <div class="custom-layout">
+
+        <div class="panel">
+
+          <div class="slider-group">
+            <label>الحجم <span id="sizeValue">100%</span></label>
+            <input type="range" id="sizeRange" min="80" max="140" value="100" oninput="updatePreview()">
+          </div>
+
+          <div class="slider-group">
+            <label>الدوران <span id="rotateValue">0°</span></label>
+            <input type="range" id="rotateRange" min="-20" max="20" value="0" oninput="updatePreview()">
+          </div>
+
+          <div class="slider-group">
+            <label>اللمعان <span id="glowValue">18px</span></label>
+            <input type="range" id="glowRange" min="5" max="40" value="18" oninput="updatePreview()">
+          </div>
+
+          <div class="field">
+            <label>اللون</label>
+            <select id="previewColor" onchange="updatePreview()">
+              <option value="#f6d28f">ذهبي</option>
+              <option value="#ffffff">فضي</option>
+              <option value="#86E8FF">أزرق</option>
+              <option value="#f0bdd8">وردي</option>
+            </select>
+          </div>
+
+        </div>
+
+        <div class="panel preview-box">
+          <div id="previewItem" class="preview-item">
+            <svg viewBox="0 0 100 100">
+              <circle cx="50" cy="58" r="20" stroke="#f6d28f" stroke-width="6" fill="none"/>
+              <polygon points="50,20 65,50 50,70 35,50" fill="white" stroke="#86E8FF"/>
+            </svg>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="back-wrap">
+        <button class="small-btn" onclick="showPage('sectionsPage')">رجوع</button>
+      </div>
+    </div>
+  </section>
+<!-- صفحة الحفظ -->
+  <section id="savePage" class="page">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">صفحة الحفظ أو إرسال الطلب</h2>
+      <p class="section-desc">
+        في هذه المرحلة يمكن للمستخدم إدخال بياناته النهائية ثم حفظ التصميم أو إرسال الطلب بشكل تجريبي داخل المشروع.
+      </p>
+
+      <div class="save-layout">
+        <div class="panel">
+          <div class="form-grid">
+            <div class="field">
+              <label for="userName">اسم المستخدم</label>
+              <input type="text" id="userName" placeholder="أدخل الاسم">
+            </div>
+
+            <div class="field">
+              <label for="userEmail">البريد الإلكتروني</label>
+              <input type="email" id="userEmail" placeholder="example@email.com">
+            </div>
+
+            <div class="field full">
+              <label for="finalNotes">ملاحظات إضافية</label>
+              <textarea id="finalNotes" placeholder="اكتب أي ملاحظات إضافية حول الطلب أو التصميم النهائي..."></textarea>
+            </div>
+          </div>
+
+          <div class="actions-row">
+            <button class="main-btn" onclick="saveDesign()">حفظ التصميم</button>
+            <button class="ghost-btn" onclick="sendOrder()">إرسال الطلب</button>
+          </div>
+
+          <div class="message-box" id="saveMessageBox">
+            <h4>حالة العملية</h4>
+            <p id="saveMessageText"></p>
+          </div>
+        </div>
+
+        <div class="panel">
+          <h3 style="color:var(--primary); margin-bottom:12px;">محتوى هذه الصفحة</h3>
+          <ul class="info-list">
+            <li>إدخال بيانات المستخدم النهائية.</li>
+            <li>إظهار إمكانية حفظ التصميم.</li>
+            <li>محاكاة إرسال الطلب داخل المشروع.</li>
+            <li>إعطاء تصور واضح للمرحلة الأخيرة من تجربة المستخدم.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="back-wrap">
+        <button class="small-btn" onclick="showPage('sectionsPage')">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- عن الموقع -->
+  <section id="aboutPage" class="page">
+    <div class="container">
+      <div class="navbar">
+        <div class="brand">
+          <div class="brand-mark">✦</div>
+          <div><span>Smart</span> Jewelry Designer</div>
+        </div>
+        <div class="nav-actions">
+          <button class="nav-btn" onclick="showPage('sectionsPage')">الأقسام</button>
+          <button class="nav-btn" onclick="showPage('homePage')">الرئيسية</button>
+        </div>
+      </div>
+
+      <h2 class="section-title">عن الموقع</h2>
+      <p class="section-desc">
+        يوضح هذا القسم الفكرة العامة للمشروع، أهدافه، التقنيات المستخدمة، وآلية عمل الجانب الذكي داخل الموقع.
+      </p>
+
+      <div class="about-layout">
+        <div class="panel">
+          <h3 style="color:var(--primary); margin-bottom:12px;">وصف المشروع</h3>
+          <p style="color:var(--muted); line-height:1.95; margin-bottom:18px;">
+            Smart Jewelry Designer هو موقع إلكتروني تفاعلي يهدف إلى تطوير تجربة تصميم المجوهرات بطريقة ذكية وحديثة، من خلال السماح للمستخدم باختيار نوع القطعة، والنمط، والخامة، والتفاصيل الإضافية، ثم يقوم النظام بتحليل هذه المدخلات واقتراح تصميم مناسب مع توضيح سبب منطقي للاختيار.
+          </p>
+
+          <h3 style="color:var(--primary); margin-bottom:12px;">أهداف المشروع</h3>
+          <ul class="info-list">
+            <li>تبسيط عملية تصميم المجوهرات للمستخدم.</li>
+            <li>تقديم تجربة تفاعلية حديثة وواضحة.</li>
+            <li>محاكاة توظيف الذكاء الاصطناعي في تحليل المدخلات.</li>
+            <li>تحسين تجربة المستخدم من خلال الإرشاد والتوصيات.</li>
+          </ul>
+        </div>
+
+        <div class="panel">
+          <h3 style="color:var(--primary); margin-bottom:12px;">التقنيات المستخدمة</h3>
+          <ul class="info-list">
+            <li>HTML لبناء الصفحات والعناصر الأساسية.</li>
+            <li>CSS لتصميم الواجهة وإظهار الهوية البصرية.</li>
+            <li>JavaScript للتفاعل وتحليل الاختيارات.</li>
+          </ul>
+
+          <h3 style="color:var(--primary); margin:18px 0 12px;">فكرة الذكاء الاصطناعي في المشروع</h3>
+          <p style="color:var(--muted); line-height:1.95; margin-bottom:18px;">
+            يعتمد الموقع على تحليل اختيارات المستخدم باستخدام منطق برمجي مبسط، بحيث يتم توليد اقتراح تصميم مناسب مع سبب الاختيار، مما يعطي تصورًا عمليًا لكيفية توظيف الذكاء الاصطناعي في تصميم المنتجات والخدمات الرقمية.
+          </p>
+
+          <h3 style="color:var(--primary); margin-bottom:12px;">الميزة التنافسية</h3>
+          <ul class="info-list">
+            <li>واجهة احترافية ومتناسقة.</li>
+            <li>تجربة تصميم مخصصة حسب اختيارات المستخدم.</li>
+            <li>وجود مساعد ذكي يوجه المستخدم.</li>
+            <li>توضيح سبب الاختيار وليس النتيجة فقط.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="panel" style="margin-top:22px;">
+        <h3 style="color:var(--primary); margin-bottom:12px;">الخلاصة</h3>
+        <p style="color:var(--muted); line-height:1.95;">
+          يقدم مشروع <strong>المصمم الذكي للمجوهرات - وهج -</strong> نموذجًا تفاعليًا يجمع بين التصميم البصري وتجربة المستخدم والمنطق الذكي، بهدف تقديم تجربة حديثة ومتميزة في مجال تصميم المجوهرات الرقمية.
+        </p>
+      </div>
+
+      <div class="back-wrap">
+        <button class="small-btn" onclick="showPage('sectionsPage')">رجوع</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="footer-note">
+    Smart Jewelry Designer - وهج - Interactive Academic Project
+  </div>
+
+  <script>
+    function showPage(pageId){
+      document.querySelectorAll('.page').forEach(page=>{
+        page.classList.remove('active');
+      });
+      document.getElementById(pageId).classList.add('active');
+      window.scrollTo({top:0, behavior:'smooth'});
+    }
+
+    function toggleEngraveField(){
+      const engraveChoice = document.getElementById('engraveChoice').value;
+      const engraveField = document.getElementById('engraveField');
+      engraveField.style.display = engraveChoice === 'نعم' ? 'flex' : 'none';
+    }
+
+    function getRecommendation(piece, style, material, engrave){
+      let design = '';
+      let reason = '';
+
+      if(piece === 'خاتم' && style === 'بسيط' && material === 'ذهب أبيض'){
+        design = `يُقترح تصميم خاتم بسيط من ${material}${engrave === 'نعم' ? ' مع نقش مخصص' : ''}.`;
+        reason = 'تم اختيار هذا التصميم لأنه يتناسب مع النمط الهادئ ويوفر مظهرًا متوازنًا وواضحًا.';
+      } else if(piece === 'عقد' && style === 'فخم'){
+        design = `يُقترح تصميم عقد فاخر من ${material}${engrave === 'نعم' ? ' مع مساحة نقش أنيقة' : ''}.`;
+        reason = 'تم اختيار هذا التصميم لأن النمط الفخم يحتاج إلى حضور بصري أقوى وتفاصيل أكثر بروزًا.';
+      } else if(piece === 'سوار' && style === 'عصري'){
+        design = `يُقترح تصميم سوار عصري من ${material}${engrave === 'نعم' ? ' مع نقش جانبي بسيط' : ''}.`;
+        reason = 'تم اختيار هذا التصميم لأنه يجمع بين الحداثة والمرونة ويمنح القطعة مظهرًا معاصرًا.';
+      } else if(style === 'بسيط'){
+        design = `يُقترح تصميم ${piece} بسيط من ${material}${engrave === 'نعم' ? ' مع نقش خفيف' : ''}.`;
+        reason = 'تم اختيار هذا التصميم لأن النمط البسيط يركز على الأناقة والوضوح دون ازدحام في التفاصيل.';
+      } else if(style === 'فخم'){
+        design = `يُقترح تصميم ${piece} فاخر من ${material}${engrave === 'نعم' ? ' مع نقش منظم' : ''}.`;
+        reason = 'تم اختيار هذا التصميم لأن النمط الفخم يعتمد على إبراز التفاصيل ومنح القطعة حضورًا أقوى.';
+      } else {
+        design = `يُقترح تصميم ${piece} عصري من ${material}${engrave === 'نعم' ? ' مع نقش حديث' : ''}.`;
+        reason = 'تم اختيار هذا التصميم لأنه يناسب النمط العصري ويمنح شكلًا حديثًا ومتوازنًا.';
+      }
+
+      return {design, reason};
+    }
+
+    function generateMainRecommendation(){
+      const piece = document.getElementById('pieceType').value;
+      const style = document.getElementById('styleType').value;
+      const material = document.getElementById('materialType').value;
+      const engrave = document.getElementById('engraveChoice').value;
+
+      const result = getRecommendation(piece, style, material, engrave);
+
+      document.getElementById('mainDesignText').textContent = result.design;
+      document.getElementById('mainReasonText').textContent = result.reason;
+      document.getElementById('mainResultBox').classList.add('show');
+    }
+
+    function resetDesignForm(){
+      document.getElementById('pieceType').selectedIndex = 0;
+      document.getElementById('styleType').selectedIndex = 0;
+      document.getElementById('materialType').selectedIndex = 0;
+      document.getElementById('engraveChoice').selectedIndex = 0;
+      document.getElementById('engraveText').value = '';
+      document.getElementById('extraDetails').value = '';
+      document.getElementById('mainResultBox').classList.remove('show');
+      toggleEngraveField();
+    }
+
+    const assistantState = {
+      type:'خاتم',
+      style:'بسيط',
+      material:'ذهب أبيض',
+      engrave:'نعم'
+    };
+
+    document.querySelectorAll('.chip').forEach(chip=>{
+      chip.addEventListener('click', function(){
+        const group = this.dataset.group;
+        const value = this.dataset.value;
+        assistantState[group] = value;
+
+        document.querySelectorAll(`.chip[data-group="${group}"]`).forEach(item=>{
+          item.classList.remove('active');
+        });
+
+        this.classList.add('active');
+      });
+    });
+
+    function runAssistant(){
+      const result = getRecommendation(
+        assistantState.type,
+        assistantState.style,
+        assistantState.material,
+        assistantState.engrave
+      );
+
+      document.getElementById('assistantDesign').textContent = result.design;
+      document.getElementById('assistantWhy').textContent = result.reason;
+    }
+
+    function updatePreview(){
+      const size = document.getElementById('sizeRange').value;
+      const rotate = document.getElementById('rotateRange').value;
+      const glow = document.getElementById('glowRange').value;
+      const color = document.getElementById('previewColor').value;
+      const previewItem = document.getElementById('previewItem');
+
+      document.getElementById('sizeValue').textContent = size + '%';
+      document.getElementById('rotateValue').textContent = rotate + '°';
+      document.getElementById('glowValue').textContent = glow + 'px';
+
+      previewItem.style.transform = `scale(${size / 100}) rotate(${rotate}deg)`;
+      previewItem.style.filter = `drop-shadow(0 0 ${glow}px ${color})`;
+      previewItem.querySelector('circle')?.setAttribute('stroke', color);
+    }
+
+    function saveDesign(){
+      const userName = document.getElementById('userName').value || 'المستخدم';
+      const box = document.getElementById('saveMessageBox');
+      const text = document.getElementById('saveMessageText');
+
+      text.textContent = `تم حفظ التصميم بنجاح باسم ${userName} داخل النموذج التجريبي.`;
+      box.classList.add('show');
+    }
+
+    function sendOrder(){
+      const userName = document.getElementById('userName').value || 'المستخدم';
+      const box = document.getElementById('saveMessageBox');
+      const text = document.getElementById('saveMessageText');
+
+      text.textContent = `تم إرسال الطلب بنجاح لصالح ${userName} داخل النموذج التجريبي.`;
+      box.classList.add('show');
+    }
+
+    toggleEngraveField();
+    updatePreview();
+  </script>
+
+</body>
+</html>
